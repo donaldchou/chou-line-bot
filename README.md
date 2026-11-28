@@ -36,7 +36,7 @@ Next.js 16（只有 API）＋ Gemini ＋ MongoDB Atlas。訂單寫進 ll3 舊訂
 - `GEMINI_API_KEY`（可選 `GEMINI_MODEL`，預設 gemini-3.6-flash，失敗改 3.5-flash-lite）
 - `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`
 - `LL3_LINE_KEY`：與 ll3 `line_config.asp` 共用的金鑰
-- `BOT_BASE_URL`：例 `https://chou-line-bot.vercel.app`（圖片連結用）
+- `BOT_BASE_URL`：例 `https://chou-line-bot.ll3.com.tw`（圖片連結用）
 - `CRON_SECRET`、`IMG_SIGN_KEY`
 - `ADMIN_PASSWORD`：初始密碼，只在還沒有任何帳號時用來建立第一個管理者
 - `AUTH_SECRET`：登入憑證的簽章金鑰（至少 32 個字元；改掉後所有人都要重新登入）

@@ -9,7 +9,7 @@
 '==================================================================
 Const LINE_SYS = "{{SYS}}"
 Const LINE_API_KEY = "{{KEY}}"
-Const LINE_BOT_SITE = "https://chou-line-bot.vercel.app"
+Const LINE_BOT_SITE = "https://chou-line-bot.ll3.com.tw"
 Const LINE_TOKEN_SEC = 300
 
 '運費與貨到付款手續費（同後台）
