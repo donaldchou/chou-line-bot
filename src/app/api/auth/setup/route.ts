@@ -5,6 +5,7 @@ import {
   handleError,
   hashPassword,
   HttpError,
+  isSameOrigin,
   normEmail,
   publicUser,
   readJson,
@@ -32,8 +33,7 @@ export async function GET() {
 /** POST /api/auth/setup { setupPassword, email, name, password } */
 export async function POST(req: Request) {
   try {
-    const origin = req.headers.get("origin");
-    if (!origin || new URL(origin).host !== new URL(req.url).host) throw new HttpError(403, "來源不正確");
+    if (!isSameOrigin(req)) throw new HttpError(403, "來源不正確");
     const expected = process.env.ADMIN_PASSWORD;
     if (!expected) throw new HttpError(500, "伺服器尚未設定 ADMIN_PASSWORD");
     await connectDB();

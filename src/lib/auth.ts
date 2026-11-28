@@ -85,11 +85,30 @@ export function publicUser(doc: Record<string, unknown>): PublicUser {
   };
 }
 
+/**
+ * 瀏覽器實際連的網域。在 ll3 新主機上 Next.js 跑在 IIS 反向代理後面，route handler 的 req.url
+ * 一律是 localhost:3104，不能拿來比；改看 X-Forwarded-Host（IIS、Vercel 都會設）或 Host。
+ */
+function requestHost(req: Request) {
+  const forwarded = req.headers.get("x-forwarded-host")?.split(",")[0].trim();
+  return forwarded || req.headers.get("host") || new URL(req.url).host;
+}
+
+/** 請求的 Origin 是不是本站（防跨站請求） */
+export function isSameOrigin(req: Request) {
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host === requestHost(req);
+  } catch {
+    return false;
+  }
+}
+
 /** 從本站送出的請求才接受修改（防跨站請求） */
 function assertSameOrigin(req: Request) {
   if (req.method === "GET" || req.method === "HEAD") return;
-  const origin = req.headers.get("origin");
-  if (!origin || new URL(origin).host !== new URL(req.url).host) throw new HttpError(403, "來源不正確");
+  if (!isSameOrigin(req)) throw new HttpError(403, "來源不正確");
 }
 
 /**

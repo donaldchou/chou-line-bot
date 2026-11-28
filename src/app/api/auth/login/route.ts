@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkPassword, handleError, HttpError, normEmail, publicUser, readJson } from "@/lib/auth";
+import { checkPassword, handleError, HttpError, isSameOrigin, normEmail, publicUser, readJson } from "@/lib/auth";
 import { AdminUser } from "@/lib/models";
 import { connectDB } from "@/lib/mongodb";
 import { sessionCookie, signSession } from "@/lib/session";
@@ -12,8 +12,7 @@ const fails = new Map<string, { count: number; until: number }>();
 /** POST /api/auth/login { email, password } → 設定登入 cookie */
 export async function POST(req: Request) {
   try {
-    const origin = req.headers.get("origin");
-    if (!origin || new URL(origin).host !== new URL(req.url).host) throw new HttpError(403, "來源不正確");
+    if (!isSameOrigin(req)) throw new HttpError(403, "來源不正確");
     const body = await readJson(req);
     const email = normEmail(body.email);
     const password = String(body.password ?? "");
